@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SlotKosong - Cari Kelas Mudah</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <div class="max-w-md mx-auto p-4 min-h-screen flex flex-col justify-center">
+        
+        <div id="div-login" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <h1 class="text-2xl font-bold text-indigo-600 mb-2">SlotKosong 🔍</h1>
+            <p class="text-sm text-slate-500 mb-6">Masukkan kode akses kampus untuk melihat kelas yang tersedia.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Kode Akses</label>
+                    <input type="password" id="kode-akses" placeholder="Contoh: KAMPUSKITA2026" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <button onclick="prosesLogin()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors">
+                    Masuk Ke Sistem
+                </button>
+                <p id="error-login" class="text-xs text-red-500 text-center hidden">Kode akses salah, silakan cek kembali.</p>
+            </div>
+        </div>
+
+        <div id="div-utama" class="hidden space-y-6">
+            
+            <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-100">
+                <div>
+                    <span class="text-xs text-slate-400">Selamat Datang di</span>
+                    <h2 class="font-bold text-slate-700">SlotKosong Kampus</h2>
+                </div>
+                <button onclick="prosesLogout()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1.5 rounded-md font-medium">
+                    Keluar
+                </button>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="font-bold text-lg mb-4 text-slate-700">Cari Kelas Kosong</h3>
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Jam Mulai</label>
+                        <input type="time" id="cari-mulai" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Jam Selesai</label>
+                        <input type="time" id="cari-selesai" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <button onclick="cariKelas()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 rounded-lg transition-colors">
+                    Cek Ruangan Kosong
+                </button>
+
+                <div id="hasil-pencarian" class="mt-6 hidden">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Ruangan Tersedia:</h4>
+                    <ul id="daftar-ruangan" class="space-y-2">
+                        </ul>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <div class="border-l-4 border-amber-500 pl-3 mb-4">
+                    <h3 class="font-bold text-slate-700">Dosen Batal Mengajar?</h3>
+                    <p class="text-xs text-slate-500">Bantu teman lain dengan melaporkan kelas yang mendadak kosong hari ini.</p>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-slate-500 mb-1">Pilih Ruangan</label>
+                        <select id="lapor-ruang" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none bg-white">
+                            <option value="1">Ruang 101</option>
+                            <option value="2">Ruang 102</option>
+                            <option value="3">Ruang 103</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Dari Jam</label>
+                            <input type="time" id="lapor-mulai" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-500 mb-1">Sampai Jam</label>
+                            <input type="time" id="lapor-selesai" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:outline-none">
+                        </div>
+                    </div>
+                    <button onclick="kirimLaporan()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 rounded-lg transition-colors">
+                        Kirim Info Kelas Kosong
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        // Simulasi Login Frontend Sederhana dulu
+        function prosesLogin() {
+            const kode = document.getElementById('kode-akses').value;
+            if(kode === "KAMPUSKITA2026") {
+                document.getElementById('div-login').classList.add('hidden');
+                document.getElementById('div-utama').classList.remove('hidden');
+                document.getElementById('error-login').classList.add('hidden');
+            } else {
+                document.getElementById('error-login').classList.remove('hidden');
+            }
+        }
+
+        function prosesLogout() {
+            document.getElementById('div-login').classList.remove('hidden');
+            document.getElementById('div-utama').classList.add('hidden');
+            document.getElementById('kode-akses').value = "";
+        }
+
+        async function cariKelas() {
+    const mulai = document.getElementById('cari-mulai').value;
+    const selesai = document.getElementById('cari-selesai').value;
+    
+    if(!mulai || !selesai) {
+        alert("Mohon isi jam mulai dan jam selesai terlebih dahulu.");
+        return;
+    }
+
+    const response = await fetch('/api/cari', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mulai: mulai, selesai: selesai })
+    });
+    
+    const data = await response.json();
+    const daftarUl = document.getElementById('daftar-ruangan');
+    const hasilSeksi = document.getElementById('hasil-pencarian');
+    
+    daftarUl.innerHTML = '';
+    hasilSeksi.classList.remove('hidden');
+    
+    if(data.hasil.length === 0) {
+        daftarUl.innerHTML = '<li class="text-sm text-red-500 bg-red-50 p-3 rounded-lg text-center font-medium">Waduh, semua kelas penuh di jam ini!</li>';
+    } else {
+        data.hasil.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'flex justify-between items-center p-3 bg-slate-50 rounded-xl border border-slate-100 hover:bg-slate-100 transition-colors';
+            li.innerHTML = `
+                <span class="font-semibold text-slate-700">${item.nama_ruang}</span>
+                <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-1 rounded-full font-bold uppercase">Kosong</span>
+            `;
+            daftarUl.appendChild(li);
+        });
+    }
+}
+
+// GANTI fungsi kirimLaporan() lama dengan ini:
+async function kirimLaporan() {
+    const ruanganId = document.getElementById('lapor-ruang').value;
+    const mulai = document.getElementById('lapor-mulai').value;
+    const selesai = document.getElementById('lapor-selesai').value;
+    
+    if(!mulai || !selesai) {
+        alert("Mohon isi rentang jam kelas yang kosong.");
+        return;
+    }
+
+    const response = await fetch('/api/lapor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ruangan_id: ruanganId, mulai: mulai, selesai: selesai })
+    });
+    
+    const data = await response.json();
+    if(data.status === 'sukses') {
+        alert("Terima kasih! Laporan Anda membantu mahasiswa lain.");
+        // Reset form laporan
+        document.getElementById('lapor-mulai').value = '';
+        document.getElementById('lapor-selesai').value = '';
+    } else {
+        alert("Gagal mengirim laporan.");
+    }
+
+        }
+
+        function kirimLaporan() {
+            // Nanti bagian ini akan mengirim data laporan ke database backend
+            alert("Laporan berhasil direkam (Simulasi).");
+        }
+    </script>
+</body>
+</html>
